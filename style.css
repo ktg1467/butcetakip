@@ -1,0 +1,299 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f5f7;
+  color: #222;
+}
+
+header {
+  background-color: #1f4e5f;
+  color: #fff;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h1 {
+  font-size: 20px;
+}
+
+nav > ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #bfe0eb;
+  text-decoration: underline;
+}
+
+main {
+  width: 92%;
+  max-width: 1000px;
+  margin: 20px auto;
+}
+
+h2, h3 {
+  color: #1f4e5f;
+  margin-bottom: 8px;
+}
+
+h2 + p {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.hero,
+.kutu {
+  background-color: #fff;
+  border: 1px solid #d7dde3;
+  border-radius: 6px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.hero {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero-yazi,
+.hero-resim {
+  flex: 1;
+  min-width: 260px;
+}
+
+.hero-resim {
+  position: relative;
+}
+
+.hero-resim img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.hero-resim figcaption {
+  font-size: 12px;
+  color: #555;
+  text-align: center;
+  margin-top: 5px;
+}
+
+.ozet-kutulari {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.ozet-kart {
+  border: 1px solid #d7dde3;
+  border-radius: 6px;
+  padding: 15px;
+}
+
+.ozet-kart:hover {
+  border-color: #1f4e5f;
+}
+
+.buyuk-sayi {
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+.gelir-kart { border-top: 4px solid #2f855a; }
+.gider-kart { border-top: 4px solid #c53030; }
+.bakiye-kart { border-top: 4px solid #1f4e5f; }
+
+.tutar-gelir { color: #2f855a; font-weight: bold; }
+.tutar-gider { color: #c53030; font-weight: bold; }
+
+.iki-sutun {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.iki-sutun > section,
+.iki-sutun > aside {
+  flex: 1;
+  min-width: 280px;
+}
+
+label,
+.alan-baslik {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+.radio-grup label,
+.onay-kutusu {
+  display: inline-block;
+  font-weight: normal;
+  margin-right: 15px;
+}
+
+.butonlar {
+  margin-top: 14px;
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ana-btn { background-color: #1f4e5f; color: #fff; }
+.ana-btn:hover { background-color: #163a47; }
+
+.ikincil-btn { background-color: #e4e8ec; color: #222; }
+.ikincil-btn:hover { background-color: #cfd6dd; }
+
+.tehlike-btn { background-color: #c53030; color: #fff; }
+.tehlike-btn:hover { background-color: #9b2c2c; }
+
+.sil-btn {
+  background-color: #c53030;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sil-btn:hover {
+  background-color: #9b2c2c;
+}
+
+#form-mesaj {
+  display: none;
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.kategori-satir {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.filtre-alani {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.filtre-alani input,
+.filtre-alani select {
+  flex: 1;
+  min-width: 140px;
+}
+
+#kayit-sayisi {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #d7dde3;
+  padding: 8px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background-color: #1f4e5f;
+  color: #fff;
+}
+
+tbody tr:hover {
+  background-color: #f1f5f9;
+}
+
+#bos-tablo-mesaj {
+  text-align: center;
+  color: #666;
+  padding: 12px;
+  display: none;
+}
+
+footer {
+  background-color: #1f4e5f;
+  color: #fff;
+  text-align: center;
+  padding: 12px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.iletisim-sabit {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  display: inline-block;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+
+.iletisim-sabit img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.iletisim-sabit:hover {
+  transform: scale(1.08);
+}

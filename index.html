@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kişisel Bütçe Takibi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="https://www.instagram.com/keremtlh0" target="_blank" rel="noopener noreferrer" class="iletisim-sabit" title="Instagram İletişim" aria-label="Instagram üzerinden iletişim">
+    <img src="img/iletisim-instagram.png" alt="Instagram iletişim simgesi" width="52" height="52">
+  </a>
+ 
+ <header>
+    <h1>BütçeTakip</h1>
+    <nav aria-label="Ana Menü">
+      <ul>
+        <li><a href="#giris">Ana Sayfa</a></li>
+        <li><a href="#ozet-bolumu">Özet</a></li>
+        <li><a href="#islem-ekle">Yeni Kayıt</a></li>
+        <li><a href="#islemler-bolumu">Geçmiş</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="giris" class="hero">
+      <div class="hero-yazi">
+        <h2>Gelir ve Giderlerini Tek Yerden Yönet</h2>
+        <p>
+          Aylık <strong>harcamalarını</strong> ve <strong>gelirlerini</strong> ekleyerek
+          kalan bütçeni kolayca görebilirsin.
+        </p>
+        <div class="butonlar">
+          <a href="#islem-ekle" class="btn ana-btn">İşlem Ekle</a>
+          <a href="#islemler-bolumu" class="btn ikincil-btn">Listeye Git</a>
+        </div>
+      </div>
+      <figure class="hero-resim">
+        <img src="img/butce-yonetimi.png" alt="Bütçe defteri ve cüzdan">
+        <figcaption>İşlemlerini düzenli kayıt et sürpriz harcamaların önüne geç.</figcaption>
+      </figure>
+    </section>
+
+    <section id="ozet-bolumu" class="kutu">
+      <h2>Cüzdanım</h2>
+      <p>Eklediğin kayıtlara göre toplamlar otomatik olarak güncellenir.</p>
+      <div class="ozet-kutulari">
+        <article class="ozet-kart gelir-kart">
+          <h3>Toplam Gelir</h3>
+          <p id="toplam-gelir" class="buyuk-sayi">0,00 TL</p>
+        </article>
+        <article class="ozet-kart gider-kart">
+          <h3>Toplam Gider</h3>
+          <p id="toplam-gider" class="buyuk-sayi">0,00 TL</p>
+        </article>
+        <article class="ozet-kart bakiye-kart">
+          <h3>Kalan Bütçe</h3>
+          <p id="kalan-bakiye" class="buyuk-sayi">0,00 TL</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="iki-sutun">
+      <section id="islem-ekle" class="kutu">
+        <h2>Yeni İşlem Ekle</h2>
+        <p>Aşağıdaki alanları doldurup kaydı listeye ekleyebilirsin.</p>
+        <form id="islem-formu">
+          <label for="baslik">İşlem Adı</label>
+          <input type="text" id="baslik" name="baslik" placeholder="Örn: Haftalık market">
+
+          <label for="tutar">Tutar (TL)</label>
+          <input type="number" id="tutar" name="tutar" placeholder="0.00" step="0.01" min="0">
+
+          <p class="alan-baslik">İşlem Türü</p>
+          <div class="radio-grup">
+            <label for="tur-gider">
+              <input type="radio" id="tur-gider" name="tur" value="Gider" checked> Gider
+            </label>
+            <label for="tur-gelir">
+              <input type="radio" id="tur-gelir" name="tur" value="Gelir"> Gelir
+            </label>
+          </div>
+
+          <label for="kategori">Kategori</label>
+          <select id="kategori" name="kategori">
+            <option value="">Seçiniz...</option>
+            <option value="Gıda ve Market">Gıda ve Market</option>
+            <option value="Faturalar">Faturalar</option>
+            <option value="Ulaşım">Ulaşım</option>
+            <option value="Kira ve Konut">Kira ve Konut</option>
+            <option value="Eğitim">Eğitim</option>
+            <option value="Eğlence">Eğlence</option>
+            <option value="Maaş">Maaş</option>
+            <option value="Ek Gelir">Ek Gelir</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+
+          <label for="odeme">Ödeme Şekli</label>
+          <select id="odeme" name="odeme">
+            <option value="Nakit">Nakit</option>
+            <option value="Banka Kartı">Banka Kartı</option>
+            <option value="Kredi Kartı">Kredi Kartı</option>
+            <option value="Havale / EFT">Havale / EFT</option>
+          </select>
+
+          <label for="tekrarli" class="onay-kutusu">
+            <input type="checkbox" id="tekrarli" name="tekrarli"> Her ay tekrarlanan işlem
+          </label>
+
+          <p id="form-mesaj"></p>
+
+          <div class="butonlar">
+            <button type="submit" class="btn ana-btn">Kaydet</button>
+            <button type="reset" id="form-temizle-btn" class="btn ikincil-btn">Temizle</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="kutu">
+        <h2>Harcama Dağılımı</h2>
+        <p>Giderlerinin kategorilere göre oranı burada listelenir.</p>
+        <div id="kategori-listesi"></div>
+      </aside>
+    </div>
+
+    <section id="islemler-bolumu" class="kutu">
+      <h2>İşlem Geçmişi</h2>
+      <p>Kayıtlarını arayabilir, filtreleyebilir veya silebilirsin.</p>
+      <div class="filtre-alani">
+        <input type="text" id="arama-input" placeholder="İşlem adı ara...">
+        <select id="filtre-tur">
+          <option value="Tümü">Tüm Türler</option>
+          <option value="Gelir">Gelir</option>
+          <option value="Gider">Gider</option>
+        </select>
+        <select id="filtre-kategori">
+          <option value="Tümü">Tüm Kategoriler</option>
+          <option value="Gıda ve Market">Gıda ve Market</option>
+          <option value="Faturalar">Faturalar</option>
+          <option value="Ulaşım">Ulaşım</option>
+          <option value="Kira ve Konut">Kira ve Konut</option>
+          <option value="Eğitim">Eğitim</option>
+          <option value="Eğlence">Eğlence</option>
+          <option value="Maaş">Maaş</option>
+          <option value="Ek Gelir">Ek Gelir</option>
+          <option value="Diğer">Diğer</option>
+        </select>
+        <button type="button" id="tumunu-sil-btn" class="btn tehlike-btn">Tümünü Sil</button>
+      </div>
+
+      <p id="kayit-sayisi">Toplam 0 kayıt listeleniyor.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>İşlem Adı</th>
+            <th>Kategori</th>
+            <th>Ödeme</th>
+            <th>Tür</th>
+            <th>Tutar</th>
+            <th>İşlem</th>
+          </tr>
+        </thead>
+        <tbody id="tablo-govde"></tbody>
+      </table>
+      <p id="bos-tablo-mesaj">Henüz kayıt eklenmedi.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; Kişisel Bütçe Takibi</p>
+  </footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
